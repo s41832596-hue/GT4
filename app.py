@@ -4,8 +4,8 @@ import streamlit.components.v1 as components
 st.set_page_config(page_title="GTA Edición Especial", page_icon="🚗", layout="centered")
 
 # --- PERSONALIZA AQUÍ LOS NOMBRES ---
-angel = "Mi Amor"
-sofia = "Crack"
+angel = "angel"
+sofia = "sofia"
 # ------------------------------------
 
 st.markdown(f"<h2 style='text-align: center; color: #ff4b4b;'>🚗 GTA: MISIÓN PARA {(angel)} 🚗</h2>", unsafe_allow_html=True)
