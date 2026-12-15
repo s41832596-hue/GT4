@@ -2,13 +2,13 @@ import streamlit as st
 import streamlit.components.v1 as components
 import glob
 
-st.set_page_config(page_title="Run, Run", page_icon="🚗", layout="centered")
+st.set_page_config(page_title="Carrera para Angel", page_icon="🏎️", layout="centered")
 
-st.markdown("<h2 style='text-align: center; color: #ff4b4b; margin-bottom: 0;'>🚗 CARRERA PARA ANGEL 🚗</h2>", unsafe_allow_html=True)
-st.markdown("<p style='text-align: center; font-size: 14px;'>Esquiva a la policía, junta corazones ❤️ y llega hasta <b>Sofia</b>.</p>", unsafe_allow_html=True)
+st.markdown("<h2 style='text-align: center; color: #ff4b4b; margin-bottom: 0;'>🏎️ CARRERA PARA ANGEL 🏎️</h2>", unsafe_allow_html=True)
+st.markdown("<p style='text-align: center; font-size: 14px;'>Esquiva a la policía, junta los billetes 💵 y llega hasta donde está <b>Sofia</b>.</p>", unsafe_allow_html=True)
 
-# --- RADIO DEL AUTO (Detecta automáticamente tu MP3) ---
-st.markdown("<p style='text-align: center; margin-bottom: 4px; font-weight: bold;'>📻 Radio Los Santos - Dale Play:</p>", unsafe_allow_html=True)
+# --- RADIO DEL AUTO ---
+st.markdown("<p style='text-align: center; margin-bottom: 4px; font-weight: bold;'>📻 Radio del Carro - Dale Play:</p>", unsafe_allow_html=True)
 archivos_mp3 = glob.glob("*.mp3")
 if archivos_mp3:
     st.audio(archivos_mp3[0], format="audio/mp3", loop=True)
@@ -30,7 +30,7 @@ juego_html = """
 </head>
 <body>
   <div class="hud">
-    <span id="puntos">❤️ Puntos: 0</span>
+    <span id="puntos">💵 Dinero: $0</span>
     <span id="estrellas">⭐ Búsqueda: 1</span>
   </div>
   <canvas id="game" width="310" height="320"></canvas>
@@ -64,7 +64,7 @@ juego_html = """
     ctx.fillRect(151, 0, 8, 320);
 
     ctx.font = "26px Arial";
-    ctx.fillText("❤️", meta.x, meta.y + 22);
+    ctx.fillText("💵", meta.x, meta.y + 22);
 
     ctx.fillStyle = "#e74c3c";
     ctx.fillRect(auto.x, auto.y, auto.w, auto.h);
@@ -80,18 +80,18 @@ juego_html = """
       ctx.fillRect(p.x + 15, p.y + 4, 10, 14);
 
       if (auto.x < p.x + 40 && auto.x + auto.w > p.x && auto.y < p.y + 22 && auto.y + auto.h > p.y) {
-        alert("🚨 ¡TE ATRAPÓ LA POLICÍA! Puntos finales: " + puntos);
+        alert("🚨 ¡TE ATRAPÓ LA POLICÍA! Dinero acumulado: $" + puntos);
         auto.x = 142; auto.y = 265; puntos = 0;
-        document.getElementById("puntos").innerText = "❤️ Puntos: 0";
+        document.getElementById("puntos").innerText = "💵 Dinero: $0";
       }
     });
 
     if (Math.abs(auto.x - meta.x) < 30 && Math.abs(auto.y - meta.y) < 30) {
       puntos += 100;
-      document.getElementById("puntos").innerText = "❤️ Puntos: " + puntos;
+      document.getElementById("puntos").innerText = "💵 Dinero: $" + puntos;
       document.getElementById("estrellas").innerText = "⭐ Búsqueda: " + Math.min(5, Math.floor(puntos/100) + 1);
       if (puntos >= 300) {
-        alert("🏆 ¡MISIÓN SUPERADA! Llegaste con Sofia ❤️ Te amo!");
+        alert("🏆 ¡MISIÓN SUPERADA! Llegaste con Sofia sin que te agarre la policía 😎");
         puntos = 0;
       }
       meta.x = Math.random()*240 + 20;
@@ -107,5 +107,4 @@ juego_html = """
 """
 
 components.html(juego_html, height=530)
-
 
