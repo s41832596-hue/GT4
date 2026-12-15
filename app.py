@@ -2,9 +2,9 @@ import streamlit as st
 import streamlit.components.v1 as components
 import glob
 
-st.set_page_config(page_title="GTA Edición Especial", page_icon="🚗", layout="centered")
+st.set_page_config(page_title="Run, Run", page_icon="🚗", layout="centered")
 
-st.markdown("<h2 style='text-align: center; color: #ff4b4b; margin-bottom: 0;'>🚗 GTA: MISIÓN PARA ANGEL 🚗</h2>", unsafe_allow_html=True)
+st.markdown("<h2 style='text-align: center; color: #ff4b4b; margin-bottom: 0;'>🚗 CARRERA PARA ANGEL 🚗</h2>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center; font-size: 14px;'>Esquiva a la policía, junta corazones ❤️ y llega hasta <b>Sofia</b>.</p>", unsafe_allow_html=True)
 
 # --- RADIO DEL AUTO (Detecta automáticamente tu MP3) ---
